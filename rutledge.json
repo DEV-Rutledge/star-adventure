@@ -1,0 +1,9 @@
+{
+  "name": "Star Adventure",
+  "type": "app",
+  "pitch": "A free space game for kids ages 4 to 7. Fly, collect gems, count, add and read out loud. No account, no ads, saves stay on your device.",
+  "screenshot": "docs/screenshot.png",
+  "download": "star-adventure.zip",
+  "app_url": "https://staradventure.rutledgelogic.com",
+  "tags": ["kids", "learning", "game", "offline"]
+}

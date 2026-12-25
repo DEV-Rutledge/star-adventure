@@ -1,0 +1,42 @@
+name: release
+# Publishes a GitHub Release with star-adventure.zip whenever main has a package.json version
+# that has no release yet. To ship a new version: raise "version" in package.json and VERSION
+# in public/sw.js, then merge.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check
+        run: npm test
+      - name: Version
+        id: v
+        run: |
+          tag="v$(node -p "require('./package.json').version")"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if gh release view "$tag" >/dev/null 2>&1; then echo "new=false" >> "$GITHUB_OUTPUT"; else echo "new=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Zip
+        if: steps.v.outputs.new == 'true'
+        run: |
+          mkdir star-adventure && cp -r public/. star-adventure/ && cp "docs/HOW TO PLAY.txt" LICENSE star-adventure/
+          zip -r star-adventure.zip star-adventure
+      - name: Publish release
+        if: steps.v.outputs.new == 'true'
+        run: |
+          gh release create "${{ steps.v.outputs.tag }}" star-adventure.zip \
+            --target "$GITHUB_SHA" \
+            --title "Star Adventure ${{ steps.v.outputs.tag }}" \
+            --notes "On a phone or tablet, open https://staradventure.rutledgelogic.com. On a computer, download star-adventure.zip, unzip it, and open index.html."

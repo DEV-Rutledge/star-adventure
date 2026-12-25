@@ -1,0 +1,16 @@
+STAR ADVENTURE
+
+On a computer
+1. Unzip this folder somewhere you will find it again.
+2. Double-click index.html. The game opens in your browser and needs no internet.
+3. Keep the folder in the same place. Progress is saved by your browser for this copy.
+
+On a phone or tablet
+Zip files do not work well there. Open https://staradventure.rutledgelogic.com instead,
+then use "Add to Home Screen" so it works with no internet.
+
+For grown-ups
+Press "Grown-ups" on the first screen to set math and reading levels, slow the game down,
+turn on the microphone, or make a save code to move a game to another device.
+
+Built by Ryan at Rutledge Logic, https://rutledgelogic.com. MIT licensed.
